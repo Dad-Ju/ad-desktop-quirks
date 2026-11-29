@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "autodarts://quirks/example-quirk",
+  "title": "Example quirk",
+  "title_de": "Beispiel-Quirk",
+  "description": "Sample Settings fields. Delete properties you do not need, or remove this file.",
+  "description_de": "Beispiel-Felder für Einstellungen. Nicht benötigte Properties löschen oder diese Datei entfernen.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "greeting": {
+      "type": "string",
+      "title": "Greeting",
+      "title_de": "Begrüßung",
+      "description": "Stored under /var/lib/autodarts-runner/config/quirks/example-quirk.json",
+      "description_de": "Gespeichert unter /var/lib/autodarts-runner/config/quirks/example-quirk.json",
+      "default": "hello"
+    },
+    "enabled_feature": {
+      "type": "boolean",
+      "title": "Extra feature",
+      "title_de": "Extra-Funktion",
+      "default": false
+    }
+  }
+}
