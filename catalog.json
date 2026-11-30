@@ -10,7 +10,10 @@
       "summary_en": "Installs the AIC8800D80 driver for AX900 USB sticks. Secure Boot must be off.",
       "summary_de": "Installiert den AIC8800D80-Treiber für AX900-USB-Sticks. Secure Boot muss aus sein.",
       "reboot_required": true,
-      "eta_minutes": 10
+      "eta_minutes": 10,
+      "arches": [
+        "amd64"
+      ]
     },
     {
       "id": "chromium-swiftshader",
@@ -21,7 +24,10 @@
       "summary_en": "Forces software WebGL2 via SwiftShader so the board UI works on VMs with blocklisted GPUs.",
       "summary_de": "Erzwingt Software-WebGL2 über SwiftShader, damit die Board-UI auf VMs mit blockierter GPU läuft.",
       "reboot_required": false,
-      "eta_minutes": 1
+      "eta_minutes": 1,
+      "arches": [
+        "amd64"
+      ]
     },
     {
       "id": "darts-hub",
@@ -32,7 +38,11 @@
       "summary_en": "Autodarts extension manager with desktop icon and autostart.",
       "summary_de": "Autodarts-Erweiterungsmanager mit Desktop-Icon und Autostart.",
       "reboot_required": false,
-      "eta_minutes": 5
+      "eta_minutes": 5,
+      "arches": [
+        "amd64",
+        "arm64"
+      ]
     },
     {
       "id": "mt7601u",
@@ -43,7 +53,11 @@
       "summary_en": "Installs firmware-misc-nonfree for MT7601U USB sticks.",
       "summary_de": "Installiert firmware-misc-nonfree für MT7601U-USB-Sticks.",
       "reboot_required": false,
-      "eta_minutes": 2
+      "eta_minutes": 2,
+      "arches": [
+        "amd64",
+        "arm64"
+      ]
     },
     {
       "id": "uvc",
@@ -54,7 +68,11 @@
       "summary_en": "Builds the Autodarts UVC kernel helper. Secure Boot must be off.",
       "summary_de": "Baut den Autodarts-UVC-Kernelhelfer. Secure Boot muss aus sein.",
       "reboot_required": false,
-      "eta_minutes": 5
+      "eta_minutes": 5,
+      "arches": [
+        "amd64",
+        "arm64"
+      ]
     }
   ]
 }

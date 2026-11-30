@@ -8,4 +8,6 @@
 
 Copy an existing package under `packages/` if that is clearer than `_skeleton`.
 
+Set `ARCHES=` in `quirk.env` (e.g. `amd64 arm64`, or `amd64` only). Rebuild `catalog.json` after changes. Optionally add the id to root `recommended.json` when it belongs on the first-desktop checklist for most boards.
+
 Kiosk helper API (`quirk_write_conf_d`, desktop entries, etc.): see ad-kiosk wiki Quirks-Dev once published under `dartflight-labs/ad-kiosk`.
