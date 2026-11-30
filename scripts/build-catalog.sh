@@ -47,6 +47,10 @@ for pkg in sorted(packages.iterdir()):
         qid = pkg.name
     ver = (pkg / "VERSION").read_text(encoding="utf-8").strip() if (pkg / "VERSION").is_file() else ""
     ver = ver or env.get("VERSION") or "0.0.0"
+    arches_raw = (env.get("ARCHES") or "amd64 arm64").strip()
+    arches = [a for a in arches_raw.replace(",", " ").split() if a]
+    if not arches:
+        arches = ["amd64", "arm64"]
     entry = {
         "id": qid,
         "source": "package",
@@ -57,6 +61,7 @@ for pkg in sorted(packages.iterdir()):
         "summary_de": env.get("SUMMARY_DE") or "",
         "reboot_required": env.get("REBOOT_REQUIRED", "0") in ("1", "true", "yes"),
         "eta_minutes": int(env.get("ETA_MINUTES") or "5"),
+        "arches": arches,
     }
     quirks.append(entry)
 
@@ -70,6 +75,7 @@ if materialize:
     for e in quirks:
         keep.add(e["id"])
         path = legacy_dir / f"{e['id']}.env"
+        arches = " ".join(e.get("arches") or ["amd64", "arm64"])
         lines = [
             f"ID={e['id']}",
             "SOURCE=package",
@@ -80,6 +86,7 @@ if materialize:
             f"SUMMARY_DE={shell_quote(e['summary_de'])}",
             f"REBOOT_REQUIRED={1 if e['reboot_required'] else 0}",
             f"ETA_MINUTES={e['eta_minutes']}",
+            f"ARCHES={arches}",
             "",
         ]
         path.write_text("\n".join(lines), encoding="utf-8")

@@ -11,6 +11,7 @@ Boards sync this repo via `QUIRKS_URL` + pinned `QUIRKS_REF`. First-party and co
 ```text
 catalog.json             # GENERATED index (CI / build-catalog.sh)
 catalog/<id>.env         # generated transitional materialization
+recommended.json         # first-desktop Recommended Quirks checklist (hand-edited)
 packages/<id>/           # source of truth (quirk.env + VERSION + scripts)
 packages/<id>/out/       # gitignored; pack-quirk.sh output
 packages/_skeleton/      # copy-me (not listed)
@@ -19,6 +20,8 @@ scripts/pack-quirk.sh    # → packages/<id>/out/<id>-<ver>.zip
 scripts/build-catalog.sh
 scripts/check-quirk.sh
 ```
+
+Declare supported CPU arches in each `quirk.env` as `ARCHES=amd64 arm64` (space-separated). The kiosk hides and refuses enable on mismatch. Keep `recommended.json` free of personal-only quirks (e.g. no ax900).
 
 ## Add a quirk
 
