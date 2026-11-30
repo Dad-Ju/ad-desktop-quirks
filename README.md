@@ -1,53 +1,40 @@
-# Autodarts desktop — quirk template
+# kiosk-quirks
 
-**Use this template** to start a community or personal quirk for [autodarts-desktop](https://github.com/Dad-Ju/autodarts-desktop).
+Central quirks catalog for [ad-kiosk](https://github.com/dartflight-labs/ad-kiosk) (Pelican-eggs style monorepo).
 
-GitHub: **[Use this template](https://github.com/Dad-Ju/ad-kiosk-quirks/generate)** → rename `ID` / files → publish → ask for a catalog pin in autodarts-desktop.
+Boards sync this repo via `QUIRKS_URL` + pinned `QUIRKS_REF`. First-party and community quirks both live here as packages.
 
-Full author docs: [Quirks for developers](https://github.com/Dad-Ju/autodarts-desktop/wiki/Quirks-Dev) · user guide: [Quirks](https://github.com/Dad-Ju/autodarts-desktop/wiki/Quirks).
-
-## Package shape
+## Layout
 
 ```text
-quirk.env            # ID, NAME_EN/DE, SUMMARY_*, REBOOT_REQUIRED, ETA_MINUTES
-VERSION              # MAJOR.MINOR.PATCH
-install.sh           # idempotent install/upgrade (runs as root)
-uninstall.sh         # optional; clean disable/remove hooks
-detect.sh            # optional; exit 0 if hardware looks present
-config.schema.json   # optional; Settings → Config fields
+catalog/<id>.env       # reviewed index (metadata only)
+packages/<id>/         # installable quirk packages
+packages/_skeleton/    # copy-me scaffold (not in catalog)
+docs/                  # authoring + API notes
+scripts/new-quirk.sh   # create packages/<id> + catalog stub
+scripts/check-quirk.sh
 ```
 
-Helpers available from the kiosk tree when `install.sh` runs (`source …/modules/quirks.sh`):
-
-| Helper | Purpose |
-| --- | --- |
-| `quirk_write_conf_d` | `/etc/autodarts-runner.conf.d/<id>.conf` |
-| `quirk_install_desktop_entry` | Desktop / Tools / autostart (`quirk-<id>-*.desktop`) |
-| `quirk_track_path` | Record any other path for purge on disable/remove |
-| `quirk_install_icon_file` | Shared icon under quirks-icons |
-
-Do **not** inject into the Openbox root menu.
-
-## Local test (developer import)
-
-On a kiosk with **Advanced** mode on:
+## Add a quirk
 
 ```bash
-sudo autodarts-quirks import git https://github.com/YOU/your-quirk.git
-# or: sudo autodarts-quirks import git https://github.com/YOU/your-quirk.git main
-sudo autodarts-quirks enable example-quirk
+./scripts/new-quirk.sh my-id
+# edit packages/my-id/ …
+./scripts/check-quirk.sh my-id
 ```
 
-Replace `example-quirk` with your `ID` from `quirk.env`.
+Test on a board:
 
-## Catalog pin (reviewed installs)
+1. Fork this repo, push your package + catalog entry, point Advanced **Channel** / `QUIRKS_URL` at your fork, catalog-update; or
+2. Zip `packages/my-id/` and `sudo autodarts-quirks import zip ./my-id.zip` (Advanced).
 
-Default clients only install quirks listed in autodarts-desktop `quirks/catalog/`. Open a PR or issue there with:
+Open a PR into `dartflight-labs/kiosk-quirks` when ready for everyone.
+
+## Catalog entry
 
 ```bash
-ID=your-id
-SOURCE_URL=https://github.com/YOU/your-quirk.git
-GIT_COMMIT=<full sha>
+ID=uvc
+SOURCE=package
 VERSION=1.0.0
 NAME_EN='…'
 NAME_DE='…'
@@ -57,16 +44,8 @@ REBOOT_REQUIRED=0
 ETA_MINUTES=5
 ```
 
-Pinned commit only by default; compromise of your default branch does nothing until a new pin is merged.
-
-## Settings JSON
-
-Optional `config.schema.json` → fields under Settings → Config. Values live in:
-
-`/var/lib/autodarts-runner/config/quirks/<id>.json`
-
-API contract: [share/config/README.md](https://github.com/Dad-Ju/autodarts-desktop/blob/main/share/config/README.md).
+`SOURCE=package` always means `packages/<id>/` in **this** channel checkout.
 
 ## License
 
-MIT for this template scaffolding. Your quirk may use any license you choose — state it clearly in your fork.
+MIT for scaffolding and first-party packages unless a package states otherwise.
