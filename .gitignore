@@ -4,3 +4,6 @@ __pycache__/
 *.swp
 .idea/
 .vscode/
+
+# Pack output (upload-ready zips)
+packages/*/out/

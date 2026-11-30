@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scaffold packages/<id> from _skeleton and a catalog stub.
+# Scaffold packages/<id> from _skeleton. Run build-catalog.sh before PR.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 id="${1:-}"
@@ -9,7 +9,6 @@ id="${1:-}"
 }
 skel="${root}/packages/_skeleton"
 dest="${root}/packages/${id}"
-catf="${root}/catalog/${id}.env"
 [[ -d "$skel" ]] || {
   echo "missing skeleton at ${skel}" >&2
   exit 1
@@ -18,12 +17,8 @@ catf="${root}/catalog/${id}.env"
   echo "already exists: ${dest}" >&2
   exit 1
 }
-[[ ! -e "$catf" ]] || {
-  echo "already exists: ${catf}" >&2
-  exit 1
-}
 cp -a "$skel" "$dest"
-# Point quirk.env ID at the new id (best-effort)
+rm -rf "${dest}/out"
 if [[ -f "${dest}/quirk.env" ]]; then
   if grep -q '^ID=' "${dest}/quirk.env"; then
     sed -i "s/^ID=.*/ID=${id}/" "${dest}/quirk.env"
@@ -32,17 +27,5 @@ if [[ -f "${dest}/quirk.env" ]]; then
     mv "${dest}/quirk.env.tmp" "${dest}/quirk.env"
   fi
 fi
-ver="$(tr -d '[:space:]' <"${dest}/VERSION" 2>/dev/null || true)"
-ver="${ver:-1.0.0}"
-cat >"$catf" <<EOF
-ID=${id}
-SOURCE=package
-VERSION=${ver}
-NAME_EN='${id}'
-NAME_DE='${id}'
-SUMMARY_EN='TODO: describe this quirk'
-SUMMARY_DE='TODO: Beschreibung'
-REBOOT_REQUIRED=0
-ETA_MINUTES=5
-EOF
-echo "Created ${dest} and ${catf}"
+echo "Created ${dest}"
+echo "Next: edit the package, then: ./scripts/build-catalog.sh && ./scripts/pack-quirk.sh ${id}"

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "quirks": [
+    {
+      "id": "ax900",
+      "source": "package",
+      "version": "1.0.0",
+      "name_en": "UGREEN AX900 Wi-Fi (AIC8800D80)",
+      "name_de": "UGREEN AX900 WLAN (AIC8800D80)",
+      "summary_en": "Installs the AIC8800D80 driver for AX900 USB sticks. Secure Boot must be off.",
+      "summary_de": "Installiert den AIC8800D80-Treiber für AX900-USB-Sticks. Secure Boot muss aus sein.",
+      "reboot_required": true,
+      "eta_minutes": 10
+    },
+    {
+      "id": "chromium-swiftshader",
+      "source": "package",
+      "version": "1.0.0",
+      "name_en": "Chromium SwiftShader (VM / software GPU)",
+      "name_de": "Chromium SwiftShader (VM / Software-GPU)",
+      "summary_en": "Forces software WebGL2 via SwiftShader so the board UI works on VMs with blocklisted GPUs.",
+      "summary_de": "Erzwingt Software-WebGL2 über SwiftShader, damit die Board-UI auf VMs mit blockierter GPU läuft.",
+      "reboot_required": false,
+      "eta_minutes": 1
+    },
+    {
+      "id": "darts-hub",
+      "source": "package",
+      "version": "1.0.0",
+      "name_en": "Darts-Hub",
+      "name_de": "Darts-Hub",
+      "summary_en": "Autodarts extension manager with desktop icon and autostart.",
+      "summary_de": "Autodarts-Erweiterungsmanager mit Desktop-Icon und Autostart.",
+      "reboot_required": false,
+      "eta_minutes": 5
+    },
+    {
+      "id": "mt7601u",
+      "source": "package",
+      "version": "1.0.0",
+      "name_en": "MT7601U Wi-Fi firmware",
+      "name_de": "MT7601U-WLAN-Firmware",
+      "summary_en": "Installs firmware-misc-nonfree for MT7601U USB sticks.",
+      "summary_de": "Installiert firmware-misc-nonfree für MT7601U-USB-Sticks.",
+      "reboot_required": false,
+      "eta_minutes": 2
+    },
+    {
+      "id": "uvc",
+      "source": "package",
+      "version": "1.0.0",
+      "name_en": "Camera bandwidth helper (UVC)",
+      "name_de": "Kamera-Bandbreitenhelfer (UVC)",
+      "summary_en": "Builds the Autodarts UVC kernel helper. Secure Boot must be off.",
+      "summary_de": "Baut den Autodarts-UVC-Kernelhelfer. Secure Boot muss aus sein.",
+      "reboot_required": false,
+      "eta_minutes": 5
+    }
+  ]
+}

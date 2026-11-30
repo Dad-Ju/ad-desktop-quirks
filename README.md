@@ -9,11 +9,14 @@ Boards sync this repo via `QUIRKS_URL` + pinned `QUIRKS_REF`. First-party and co
 ## Layout
 
 ```text
-catalog/<id>.env       # reviewed index (metadata only)
-packages/<id>/         # installable quirk packages
-packages/_skeleton/    # copy-me scaffold (not in catalog)
-docs/                  # authoring + API notes
-scripts/new-quirk.sh   # create packages/<id> + catalog stub
+catalog.json             # GENERATED index (CI / build-catalog.sh)
+catalog/<id>.env         # generated transitional materialization
+packages/<id>/           # source of truth (quirk.env + VERSION + scripts)
+packages/<id>/out/       # gitignored; pack-quirk.sh output
+packages/_skeleton/      # copy-me (not listed)
+scripts/new-quirk.sh
+scripts/pack-quirk.sh    # → packages/<id>/out/<id>-<ver>.zip
+scripts/build-catalog.sh
 scripts/check-quirk.sh
 ```
 
@@ -21,32 +24,18 @@ scripts/check-quirk.sh
 
 ```bash
 ./scripts/new-quirk.sh my-id
-# edit packages/my-id/ …
+# edit packages/my-id/quirk.env, install.sh, VERSION …
+./scripts/build-catalog.sh
 ./scripts/check-quirk.sh my-id
+./scripts/pack-quirk.sh my-id   # upload-ready zip in packages/my-id/out/
 ```
 
 Test on a board:
 
-1. Fork this repo, push your package + catalog entry, point Advanced **Channel** / `QUIRKS_URL` at your fork, catalog-update; or
-2. Zip `packages/my-id/` and `sudo autodarts-quirks import zip ./my-id.zip` (Advanced).
+1. Fork this repo, push package (CI rebuilds `catalog.json`), point Advanced **Channel** / `QUIRKS_URL` at your fork, catalog-update; or
+2. `sudo autodarts-quirks import zip packages/my-id/out/my-id-1.0.0.zip` (Advanced).
 
-Open a PR into `dartflight-labs/kiosk-quirks` when ready for everyone.
-
-## Catalog entry
-
-```bash
-ID=uvc
-SOURCE=package
-VERSION=1.0.0
-NAME_EN='…'
-NAME_DE='…'
-SUMMARY_EN='…'
-SUMMARY_DE='…'
-REBOOT_REQUIRED=0
-ETA_MINUTES=5
-```
-
-`SOURCE=package` always means `packages/<id>/` in **this** channel checkout.
+Open a PR into `dartflight-labs/kiosk-quirks` when ready for everyone. Metadata lives in **`packages/<id>/quirk.env`** + **`VERSION`**; merge/CI appends to **`catalog.json`**.
 
 ## License
 
