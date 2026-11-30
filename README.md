@@ -1,6 +1,8 @@
 # kiosk-quirks
 
-Central quirks catalog for [ad-kiosk](https://github.com/dartflight-labs/ad-kiosk) (Pelican-eggs style monorepo).
+Central quirks catalog for [ad-kiosk](https://github.com/dartflight-labs/ad-kiosk).
+
+**Community project** with [ad-kiosk](https://github.com/dartflight-labs/ad-kiosk) — not affiliated with Autodarts GmbH. Official Autodarts: [autodarts.io](https://autodarts.io) · [play.autodarts.com](https://play.autodarts.com).
 
 Boards sync this repo via `QUIRKS_URL` + pinned `QUIRKS_REF`. First-party and community quirks both live here as packages.
 
