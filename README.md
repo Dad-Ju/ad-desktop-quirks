@@ -2,7 +2,7 @@
 
 **Use this template** to start a community or personal quirk for [autodarts-desktop](https://github.com/Dad-Ju/autodarts-desktop).
 
-GitHub: **[Use this template](https://github.com/Dad-Ju/ad-desktop-quirks/generate)** → rename `ID` / files → publish → ask for a catalog pin in autodarts-desktop.
+GitHub: **[Use this template](https://github.com/Dad-Ju/ad-kiosk-quirks/generate)** → rename `ID` / files → publish → ask for a catalog pin in autodarts-desktop.
 
 Full author docs: [Quirks for developers](https://github.com/Dad-Ju/autodarts-desktop/wiki/Quirks-Dev) · user guide: [Quirks](https://github.com/Dad-Ju/autodarts-desktop/wiki/Quirks).
 
