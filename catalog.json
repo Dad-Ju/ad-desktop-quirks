@@ -16,6 +16,21 @@
       ]
     },
     {
+      "id": "board-lan",
+      "source": "package",
+      "version": "1.0.0",
+      "name_en": "Board on LAN (port 3180)",
+      "name_de": "Board im LAN (Port 3180)",
+      "summary_en": "Opens firewall port 3180 so other devices on the network can reach the Autodarts board page.",
+      "summary_de": "Öffnet Firewall-Port 3180, damit andere Geräte im Netzwerk die Autodarts-Board-Seite erreichen.",
+      "reboot_required": false,
+      "eta_minutes": 1,
+      "arches": [
+        "amd64",
+        "arm64"
+      ]
+    },
+    {
       "id": "chromium-swiftshader",
       "source": "package",
       "version": "1.0.0",
