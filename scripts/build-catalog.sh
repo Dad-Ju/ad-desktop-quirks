@@ -86,7 +86,7 @@ if materialize:
             f"SUMMARY_DE={shell_quote(e['summary_de'])}",
             f"REBOOT_REQUIRED={1 if e['reboot_required'] else 0}",
             f"ETA_MINUTES={e['eta_minutes']}",
-            f"ARCHES={arches}",
+            f"ARCHES={shell_quote(arches)}",
             "",
         ]
         path.write_text("\n".join(lines), encoding="utf-8")
