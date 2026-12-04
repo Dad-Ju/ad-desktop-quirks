@@ -60,6 +60,21 @@
       ]
     },
     {
+      "id": "darts-hub-2",
+      "source": "package",
+      "version": "1.0.0",
+      "name_en": "Darts-Hub 2.0 (beta)",
+      "name_de": "Darts-Hub 2.0 (Beta)",
+      "summary_en": "Darts-Hub 2.0 beta (GUI) beside the classic darts-hub quirk — new features, still beta. Do not enable both at once.",
+      "summary_de": "Darts-Hub 2.0 Beta (GUI) neben dem klassischen darts-hub-Quirk — neue Funktionen, noch Beta. Nicht beide gleichzeitig aktivieren.",
+      "reboot_required": false,
+      "eta_minutes": 5,
+      "arches": [
+        "amd64",
+        "arm64"
+      ]
+    },
+    {
       "id": "mt7601u",
       "source": "package",
       "version": "1.0.0",
