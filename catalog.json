@@ -90,21 +90,6 @@
       ]
     },
     {
-      "id": "touch-osk",
-      "source": "package",
-      "version": "0.0.0",
-      "name_en": "touch-osk",
-      "name_de": "touch-osk",
-      "summary_en": "",
-      "summary_de": "",
-      "reboot_required": false,
-      "eta_minutes": 5,
-      "arches": [
-        "amd64",
-        "arm64"
-      ]
-    },
-    {
       "id": "uvc",
       "source": "package",
       "version": "1.0.0",
